@@ -1,0 +1,27 @@
+FROM node:18-bookworm-slim
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        bash \
+        ca-certificates \
+        curl \
+        git \
+        libnss-wrapper \
+        openssh-client \
+        python3 \
+        make \
+        g++ \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN npm install -g npm@10 @openai/codex \
+    && node --version \
+    && npm --version \
+    && codex --version
+
+WORKDIR /work
+
+USER node
+
+CMD ["bash"]
